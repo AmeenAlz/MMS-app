@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<template id="__bundler_thumbnail" data-bg-color="#f3f2f2">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#f3f2f2"/>
+    <circle cx="50" cy="42" r="18" fill="none" stroke="#b68235" stroke-width="3"/>
+    <text x="50" y="80" font-family="serif" font-size="12" fill="#7d5411" text-anchor="middle">MMS</text>
+  </svg>
+</template>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Lora:wght@400;600&display=swap');
+@keyframes mm-pulse { 0%{opacity:1} 50%{opacity:.35} 100%{opacity:1} }
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#e6e3dd;padding:48px;box-sizing:border-box;font-family:'Lora',serif;">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+<div style="height:100%;display:flex;flex-direction:column;background:#f3f2f2;font-family:'Lora',serif;color:#201f1d;position:relative;overflow:hidden;">
+
+<div style="flex:1;overflow-y:auto;padding-top:62px;">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div>
+  <div style="padding:22px 20px 16px;border-bottom:1px solid rgba(32,31,29,0.16);">
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#7d5411;">Muslim Medics Southampton</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;margin-top:6px;">Assalamu alaikum, Amina</div>
+    <div style="font-size:13px;color:rgba(32,31,29,0.6);margin-top:2px;">{{ todayLabel }}</div>
+  </div>
+
+  <div style="padding:20px;">
+    <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(32,31,29,0.55);margin-bottom:10px;">Next up</div>
+    <div style="border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:16px;box-shadow:0 1px 2px rgba(45,43,43,0.14);">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:#fff3e4;color:#5a3b0a;padding:3px 9px;border-radius:3px;">{{ nextEvent.tag }}</span>
+        <span style="font-size:11px;color:rgba(32,31,29,0.55);">{{ nextEvent.attendees }} going</span>
+      </div>
+      <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;margin-top:10px;">{{ nextEvent.title }}</div>
+      <div style="font-size:12.5px;color:rgba(32,31,29,0.65);margin-top:5px;">{{ nextEvent.date }} · {{ nextEvent.time }}</div>
+      <div style="font-size:12.5px;color:rgba(32,31,29,0.65);margin-top:1px;">{{ nextEvent.location }}</div>
+      <button onClick="{{ nextEvent.onToggle }}" style="margin-top:12px;width:100%;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:9px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid {{ nextEvent.rsvpBorder }};color:{{ nextEvent.rsvpColor }};">{{ nextEvent.rsvpLabel }}</button>
+    </div>
+  </div>
+
+  <div style="padding:0 20px 8px;">
+    <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(32,31,29,0.55);margin-bottom:10px;">Quick access</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button onClick="{{ goLearnBank }}" style="text-align:left;cursor:pointer;background:transparent;border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:14px;font-family:'Lora',serif;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.6"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 014 18.5v-13z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/></svg>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;margin-top:8px;">Question Bank</div>
+        <div style="font-size:11.5px;color:rgba(32,31,29,0.6);margin-top:2px;">MCQ practice</div>
+      </button>
+      <button onClick="{{ goLearnLive }}" style="text-align:left;cursor:pointer;background:transparent;border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:14px;font-family:'Lora',serif;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3.2M12 18.8V22M4.9 4.9l2.3 2.3M16.8 16.8l2.3 2.3M2 12h3.2M18.8 12H22M4.9 19.1l2.3-2.3M16.8 7.2l2.3-2.3"/></svg>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;margin-top:8px;">Live Session</div>
+        <div style="font-size:11.5px;color:rgba(32,31,29,0.6);margin-top:2px;">Join &amp; vote</div>
+      </button>
+      <button onClick="{{ goWelfare }}" style="text-align:left;cursor:pointer;background:transparent;border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:14px;font-family:'Lora',serif;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.6"><path d="M12 20s-7-4.4-9.3-9C1 7.6 3 4 6.5 4c2 0 3.4 1.1 4.2 2.4C11.4 5.1 12.9 4 14.9 4 18.4 4 20.4 7.6 19.3 11 17 15.6 12 20 12 20z"/></svg>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;margin-top:8px;">Welfare</div>
+        <div style="font-size:11.5px;color:rgba(32,31,29,0.6);margin-top:2px;">Ask, in confidence</div>
+      </button>
+      <button onClick="{{ goCommittee }}" style="text-align:left;cursor:pointer;background:transparent;border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:14px;font-family:'Lora',serif;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.6"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9.5" r="2.3"/><path d="M2.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.8 14.5c2.6.3 4.7 2.2 4.7 5"/></svg>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;margin-top:8px;">Committee</div>
+        <div style="font-size:11.5px;color:rgba(32,31,29,0.6);margin-top:2px;">Who's who</div>
+      </button>
+    </div>
+  </div>
+
+  <div style="padding:8px 20px 24px;">
+    <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(32,31,29,0.55);margin:14px 0 10px;">Also coming up</div>
+    <sc-for list="{{ upcomingRest }}" as="ev" hint-placeholder-count="2">
+      <button onClick="{{ ev.onOpen }}" style="display:block;width:100%;text-align:left;cursor:pointer;background:transparent;border:0;border-top:1px solid rgba(32,31,29,0.16);padding:12px 0;font-family:'Lora',serif;">
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15.5px;">{{ ev.title }}</div>
+        <div style="font-size:12px;color:rgba(32,31,29,0.6);margin-top:2px;">{{ ev.date }} · {{ ev.location }}</div>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEvents }}">
+<div>
+  <div style="padding:22px 20px 16px;border-bottom:1px solid rgba(32,31,29,0.16);">
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;">Events</div>
+    <div style="font-size:12.5px;color:rgba(32,31,29,0.6);margin-top:2px;">Talks, workshops &amp; socials</div>
+  </div>
+  <div style="padding:16px 20px 24px;display:flex;flex-direction:column;gap:14px;">
+    <sc-for list="{{ allEvents }}" as="ev" hint-placeholder-count="3">
+      <div style="border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:16px;box-shadow:0 1px 2px rgba(45,43,43,0.14);cursor:pointer;" onClick="{{ ev.onOpen }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:{{ ev.tagBg }};color:{{ ev.tagColor }};padding:3px 9px;border-radius:3px;">{{ ev.tag }}</span>
+          <span style="font-size:11px;color:rgba(32,31,29,0.55);">{{ ev.attendees }} going</span>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;margin-top:9px;">{{ ev.title }}</div>
+        <div style="font-size:12.5px;color:rgba(32,31,29,0.65);margin-top:5px;">{{ ev.date }} · {{ ev.time }}</div>
+        <div style="font-size:12.5px;color:rgba(32,31,29,0.65);margin-top:1px;">{{ ev.location }}</div>
+        <button onClick="{{ ev.onToggle }}" style="margin-top:12px;width:100%;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:9px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid {{ ev.rsvpBorder }};color:{{ ev.rsvpColor }};">{{ ev.rsvpLabel }}</button>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLearn }}">
+<div>
+  <div style="padding:22px 20px 14px;border-bottom:1px solid rgba(32,31,29,0.16);">
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;">Learn</div>
+    <div style="display:inline-flex;overflow:hidden;border:1px solid rgba(32,31,29,0.16);border-radius:4px;margin-top:12px;">
+      <button onClick="{{ setBank }}" style="padding:7px 14px;font-size:13px;cursor:pointer;background:transparent;border:0;font-family:'Lora',serif;box-shadow:{{ bankTabShadow }};color:{{ bankTabColor }};">Question Bank</button>
+      <button onClick="{{ setLive }}" style="padding:7px 14px;font-size:13px;cursor:pointer;background:transparent;border:0;border-left:1px solid rgba(32,31,29,0.16);font-family:'Lora',serif;box-shadow:{{ liveTabShadow }};color:{{ liveTabColor }};">Live Session</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ isBank }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ quizActive }}">
+    <div style="padding:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <button onClick="{{ onExitQuiz }}" style="background:transparent;border:0;cursor:pointer;color:#7d5411;font-size:13px;font-family:'Lora',serif;">&larr; {{ subjectName }}</button>
+      </div>
+      <sc-if value="{{ quizFinished }}">
+        <div style="text-align:center;padding:36px 10px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;">Score: {{ quizScoreLabel }}</div>
+          <div style="font-size:13px;color:rgba(32,31,29,0.65);margin-top:8px;">Nicely done — keep the streak going.</div>
+          <button onClick="{{ onRetakeQuiz }}" style="margin-top:20px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:9px 18px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid #b68235;color:#b68235;">Retake</button>
+          <button onClick="{{ onExitQuiz }}" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:9px 18px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid rgba(32,31,29,0.16);color:#201f1d;">Back to subjects</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ quizNotFinished }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="height:5px;border-radius:3px;background:rgba(32,31,29,0.12);overflow:hidden;">
+            <div style="height:100%;background:#b68235;width:{{ quizProgressPct }};"></div>
+          </div>
+          <div style="font-size:11px;color:rgba(32,31,29,0.55);margin:8px 0 16px;">{{ quizProgressLabel }}</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;line-height:1.35;margin-bottom:16px;">{{ questionText }}</div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <sc-for list="{{ optionsForRender }}" as="opt" hint-placeholder-count="4">
+              <button onClick="{{ opt.onClick }}" style="text-align:left;cursor:pointer;font-family:'Lora',serif;font-size:14px;padding:11px 13px;border-radius:4px;background:{{ opt.bg }};border:1px solid {{ opt.border }};color:{{ opt.color }};">{{ opt.text }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ canNext }}">
+            <button onClick="{{ onNext }}" style="margin-top:18px;width:100%;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:10px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid #b68235;color:#b68235;">{{ nextLabel }}</button>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{ quizInactive }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:16px 20px 24px;display:flex;flex-direction:column;gap:12px;">
+      <sc-for list="{{ subjectsForRender }}" as="sub" hint-placeholder-count="3">
+        <button onClick="{{ sub.onStart }}" style="text-align:left;cursor:pointer;background:transparent;border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:15px;font-family:'Lora',serif;">
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;">{{ sub.name }}</div>
+          <div style="font-size:12.5px;color:rgba(32,31,29,0.6);margin-top:4px;">{{ sub.desc }}</div>
+          <div style="font-size:11px;color:#7d5411;margin-top:8px;">{{ sub.count }} questions</div>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+  </sc-if>
+
+  <sc-if value="{{ isLive }}">
+    <div style="padding:20px;">
+      <div style="border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#b91c1c;animation:mm-pulse 1.4s ease-in-out infinite;"></span>
+          <span style="font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:#b91c1c;">Live now</span>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;margin-top:9px;">{{ liveTitle }}</div>
+        <div style="font-size:12.5px;color:rgba(32,31,29,0.65);margin-top:2px;">{{ liveInstructor }}</div>
+
+        <div style="margin-top:18px;font-size:14px;font-weight:600;font-family:'Cormorant Garamond',serif;">{{ livePollQuestion }}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <sc-for list="{{ liveOptionsForRender }}" as="opt" hint-placeholder-count="4">
+            <button onClick="{{ opt.onClick }}" style="position:relative;text-align:left;cursor:pointer;overflow:hidden;font-family:'Lora',serif;font-size:13.5px;padding:10px 12px;border-radius:4px;border:1px solid {{ opt.border }};background:transparent;color:#201f1d;">
+              <div style="position:absolute;inset:0;background:{{ opt.fill }};width:{{ opt.pct }};transition:width .4s ease;"></div>
+              <div style="position:relative;display:flex;justify-content:space-between;"><span>{{ opt.label }}</span><span>{{ opt.pctLabel }}</span></div>
+            </button>
+          </sc-for>
+        </div>
+        <div style="font-size:11px;color:rgba(32,31,29,0.55);margin-top:10px;">{{ liveTotal }} responses</div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(32,31,29,0.16);">
+          <button onClick="{{ onReact }}" style="width:36px;height:36px;border-radius:50%;background:transparent;border:1px solid #b68235;color:#b68235;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.3-9C1 7.6 3 4 6.5 4c2 0 3.4 1.1 4.2 2.4C11.4 5.1 12.9 4 14.9 4 18.4 4 20.4 7.6 19.3 11 17 15.6 12 20 12 20z"/></svg>
+          </button>
+          <span style="font-size:12.5px;color:rgba(32,31,29,0.6);">{{ reactionCount }} reacting</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isWelfare }}">
+<div>
+  <div style="padding:22px 20px 14px;border-bottom:1px solid rgba(32,31,29,0.16);">
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;">Welfare</div>
+    <div style="display:inline-flex;overflow:hidden;border:1px solid rgba(32,31,29,0.16);border-radius:4px;margin-top:12px;">
+      <button onClick="{{ setAsk }}" style="padding:7px 14px;font-size:13px;cursor:pointer;background:transparent;border:0;font-family:'Lora',serif;box-shadow:{{ askTabShadow }};color:{{ askTabColor }};">Ask for help</button>
+      <button onClick="{{ setInbox }}" style="padding:7px 14px;font-size:13px;cursor:pointer;background:transparent;border:0;border-left:1px solid rgba(32,31,29,0.16);font-family:'Lora',serif;box-shadow:{{ inboxTabShadow }};color:{{ inboxTabColor }};">Committee inbox</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ welfareSent }}">
+      <div style="padding:36px 24px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;">Received, in confidence</div>
+        <div style="font-size:13px;color:rgba(32,31,29,0.65);margin-top:10px;line-height:1.5;">Only the welfare officer can see this. Your reference is</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:#7d5411;margin-top:8px;letter-spacing:0.03em;">{{ lastCode }}</div>
+        <div style="font-size:12px;color:rgba(32,31,29,0.55);margin-top:10px;">Keep it — replies appear below under this code.</div>
+        <button onClick="{{ onNewSubmission }}" style="margin-top:20px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:9px 18px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid #b68235;color:#b68235;">Submit another</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ welfareNotSent }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:18px 20px 8px;">
+        <div style="font-size:12.5px;color:rgba(32,31,29,0.65);line-height:1.5;">Share what's on your mind — this goes only to the welfare officer, never posted publicly, and you don't need to give your name.</div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(32,31,29,0.55);margin:16px 0 8px;">Category</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <sc-for list="{{ categoriesForRender }}" as="cat" hint-placeholder-count="4">
+            <button onClick="{{ cat.onClick }}" style="font-size:12.5px;padding:6px 12px;border-radius:14px;cursor:pointer;font-family:'Lora',serif;border:1px solid {{ cat.border }};background:{{ cat.bg }};color:{{ cat.color }};">{{ cat.name }}</button>
+          </sc-for>
+        </div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(32,31,29,0.55);margin:16px 0 8px;">Your message</div>
+        <textarea value="{{ welfareMessage }}" onChange="{{ onMessageChange }}" placeholder="Take your time — write as much or as little as you'd like." style="width:100%;min-height:110px;box-sizing:border-box;padding:10px 12px;font-family:'Lora',serif;font-size:13.5px;border:1px solid rgba(32,31,29,0.16);border-radius:4px;background:transparent;color:#201f1d;resize:vertical;"></textarea>
+        <button onClick="{{ onSubmit }}" style="margin-top:14px;width:100%;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:10px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid {{ submitBorder }};color:{{ submitColor }};">Send anonymously</button>
+      </div>
+    </sc-if>
+
+    <div style="padding:8px 20px 24px;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(32,31,29,0.55);margin:14px 0 10px;">Your submissions</div>
+      <sc-for list="{{ mySubmissionsForRender }}" as="sub" hint-placeholder-count="1">
+        <div style="border-top:1px solid rgba(32,31,29,0.16);padding:12px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13.5px;color:#7d5411;">{{ sub.code }}</span>
+            <span style="font-size:10px;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:{{ sub.statusBg }};color:{{ sub.statusColor }};">{{ sub.statusLabel }}</span>
+          </div>
+          <div style="font-size:12px;color:rgba(32,31,29,0.55);margin-top:4px;">{{ sub.category }}</div>
+          <sc-if value="{{ sub.hasReply }}">
+            <div style="font-size:12.5px;color:#201f1d;margin-top:8px;background:#eae9e9;border-radius:4px;padding:9px 11px;line-height:1.45;">{{ sub.reply }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isInbox }}">
+    <div style="padding:18px 20px 24px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:12px;color:rgba(32,31,29,0.55);">Visible to committee only. Senders stay anonymous.</div>
+      <sc-for list="{{ inboxForRender }}" as="sub" hint-placeholder-count="2">
+        <div style="border:1px solid rgba(32,31,29,0.16);border-radius:7px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13.5px;">{{ sub.code }}</span>
+            <span style="font-size:10px;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:{{ sub.statusBg }};color:{{ sub.statusColor }};">{{ sub.statusLabel }}</span>
+          </div>
+          <div style="font-size:11px;color:#7d5411;margin-top:4px;">{{ sub.category }}</div>
+          <div style="font-size:13px;color:#201f1d;margin-top:8px;line-height:1.5;">{{ sub.message }}</div>
+          <sc-if value="{{ sub.isPending }}">
+            <textarea value="{{ sub.draftValue }}" onChange="{{ sub.onDraftChange }}" placeholder="Write a private reply…" style="width:100%;min-height:60px;box-sizing:border-box;margin-top:10px;padding:9px 11px;font-family:'Lora',serif;font-size:13px;border:1px solid rgba(32,31,29,0.16);border-radius:4px;background:transparent;color:#201f1d;resize:vertical;"></textarea>
+            <button onClick="{{ sub.onSend }}" style="margin-top:8px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13px;padding:8px 16px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid #b68235;color:#b68235;">Send reply</button>
+          </sc-if>
+          <sc-if value="{{ sub.hasReply }}">
+            <div style="font-size:12.5px;color:#201f1d;margin-top:8px;background:#eae9e9;border-radius:4px;padding:9px 11px;line-height:1.45;">{{ sub.reply }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCommittee }}">
+<div>
+  <div style="padding:22px 20px 16px;border-bottom:1px solid rgba(32,31,29,0.16);">
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;">Committee</div>
+    <div style="font-size:12.5px;color:rgba(32,31,29,0.6);margin-top:2px;">2026/27 executive team</div>
+  </div>
+  <div style="padding:14px 20px 24px;display:flex;flex-direction:column;">
+    <sc-for list="{{ committeeForRender }}" as="m" hint-placeholder-count="6">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(32,31,29,0.16);">
+        <div style="width:42px;height:42px;border-radius:50%;border:1px solid #b68235;color:#7d5411;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;flex:none;">{{ m.initials }}</div>
+        <div style="flex:1;">
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15.5px;">{{ m.name }}</div>
+          <div style="font-size:12px;color:rgba(32,31,29,0.6);margin-top:1px;">{{ m.role }} · {{ m.year }}</div>
+        </div>
+        <div style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(32,31,29,0.16);display:flex;align-items:center;justify-content:center;flex:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#605d5d" stroke-width="1.8"><path d="M3 5.5A1.5 1.5 0 014.5 4h15A1.5 1.5 0 0121 5.5v13a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5v-13z"/><path d="M4 6l8 6.5L20 6"/></svg>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{ eventDetailOpen }}">
+  <div style="position:absolute;inset:0;z-index:40;background:rgba(32,31,29,0.5);display:flex;align-items:flex-end;">
+    <div style="width:100%;max-height:82%;overflow-y:auto;background:#eae9e9;border-radius:16px 16px 0 0;padding:20px;box-shadow:0 -8px 24px rgba(45,43,43,0.25);box-sizing:border-box;">
+      <div style="display:flex;justify-content:flex-end;">
+        <button onClick="{{ closeDetail }}" style="width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid rgba(32,31,29,0.16);cursor:pointer;display:flex;align-items:center;justify-content:center;">
+          <svg width="13" height="13" viewBox="0 0 24 24" stroke="#201f1d" stroke-width="2" fill="none"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </button>
+      </div>
+      <span style="font-size:10px;letter-spacing:0.06em;text-transform:uppercase;background:{{ detail.tagBg }};color:{{ detail.tagColor }};padding:3px 9px;border-radius:3px;">{{ detail.tag }}</span>
+      <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;margin-top:10px;">{{ detail.title }}</div>
+      <div style="font-size:13px;color:rgba(32,31,29,0.65);margin-top:8px;">{{ detail.date }} · {{ detail.time }}</div>
+      <div style="font-size:13px;color:rgba(32,31,29,0.65);margin-top:2px;">{{ detail.location }}</div>
+      <div style="font-size:13.5px;color:#201f1d;line-height:1.55;margin-top:14px;">{{ detail.desc }}</div>
+      <div style="font-size:12px;color:rgba(32,31,29,0.55);margin-top:12px;">{{ detail.attendees }} people going</div>
+      <button onClick="{{ detail.onToggle }}" style="margin-top:16px;width:100%;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;padding:10px;border-radius:4px;background:transparent;cursor:pointer;border:1px solid {{ detail.rsvpBorder }};color:{{ detail.rsvpColor }};">{{ detail.rsvpLabel }}</button>
+    </div>
+  </div>
+</sc-if>
+
+<div style="flex:none;display:flex;background:#eae9e9;border-top:1px solid rgba(32,31,29,0.16);padding:8px 4px 20px;">
+  <button onClick="{{ goHome }}" style="flex:1;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ colHome }};">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20a1 1 0 001 1h10a1 1 0 001-1V9.5"/></svg>
+    <span style="font-size:10px;font-family:'Lora',serif;">Home</span>
+  </button>
+  <button onClick="{{ goEvents }}" style="flex:1;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ colEvents }};">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="16" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+    <span style="font-size:10px;font-family:'Lora',serif;">Events</span>
+  </button>
+  <button onClick="{{ goLearnBank }}" style="flex:1;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ colLearn }};">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 014 18.5v-13z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/></svg>
+    <span style="font-size:10px;font-family:'Lora',serif;">Learn</span>
+  </button>
+  <button onClick="{{ goWelfare }}" style="flex:1;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ colWelfare }};">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-9.3-9C1 7.6 3 4 6.5 4c2 0 3.4 1.1 4.2 2.4C11.4 5.1 12.9 4 14.9 4 18.4 4 20.4 7.6 19.3 11 17 15.6 12 20 12 20z"/></svg>
+    <span style="font-size:10px;font-family:'Lora',serif;">Welfare</span>
+  </button>
+  <button onClick="{{ goCommittee }}" style="flex:1;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{ colCommittee }};">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9.5" r="2.3"/><path d="M2.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.8 14.5c2.6.3 4.7 2.2 4.7 5"/></svg>
+    <span style="font-size:10px;font-family:'Lora',serif;">Committee</span>
+  </button>
+</div>
+
+</div>
+</x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const EVENTS = [
+  { id: 1, title: 'Clinical Skills Workshop: Suturing', tag: 'Workshop', tagKey: 'accent', date: 'Wed 6 Aug', time: '6:00–8:00pm', location: 'Building 85, Skills Lab', attendees: 34, desc: 'Hands-on suturing practice in small groups with qualified tutors. Gloves and suture kits provided — just bring yourself and steady hands.' },
+  { id: 2, title: 'Welfare & Wellbeing Social', tag: 'Social', tagKey: 'neutral', date: 'Fri 15 Aug', time: '5:30pm', location: "Students' Union", attendees: 52, desc: 'An evening to unwind before results season — refreshments, board games and a chance to meet the welfare team informally.' },
+  { id: 3, title: 'Guest Talk: A Day in A&E', tag: 'Talk', tagKey: 'accent', date: 'Tue 26 Aug', time: '7:00pm', location: 'Online (Zoom)', attendees: 19, desc: 'An A&E registrar walks through a typical shift, career path into emergency medicine, and takes audience questions.' },
+];
+
+const SUBJECTS = [
+  { id: 'cardio', name: 'Cardiology', desc: 'ECGs, murmurs & acute coronary syndromes', questions: [
+    { q: 'A 58-year-old presents with crushing central chest pain radiating to the jaw. First-line investigation?', options: ['12-lead ECG', 'Chest X-ray', 'Full blood count', 'Abdominal ultrasound'], correct: 0 },
+    { q: 'Which finding is classic for pericarditis on ECG?', options: ['ST depression in V1–V4', 'Saddle-shaped ST elevation', 'Delta wave', 'Prolonged QT'], correct: 1 },
+    { q: 'First-line drug for symptom relief in stable angina?', options: ['GTN spray', 'Warfarin', 'Metformin', 'Salbutamol'], correct: 0 },
+  ]},
+  { id: 'anatomy', name: 'Anatomy', desc: 'Upper limb, thorax & neuroanatomy', questions: [
+    { q: 'The brachial plexus is formed by the ventral rami of which spinal nerves?', options: ['C1–C4', 'C5–T1', 'T1–T4', 'L1–L4'], correct: 1 },
+    { q: 'Which nerve is most at risk in a mid-shaft humeral fracture?', options: ['Median nerve', 'Ulnar nerve', 'Radial nerve', 'Axillary nerve'], correct: 2 },
+    { q: 'The diaphragm is innervated primarily by which nerve?', options: ['Vagus nerve', 'Phrenic nerve', 'Intercostal nerve', 'Recurrent laryngeal nerve'], correct: 1 },
+  ]},
+  { id: 'pharm', name: 'Pharmacology', desc: 'Mechanisms, interactions & prescribing', questions: [
+    { q: 'Which drug class commonly causes a dry cough as a side effect?', options: ['Beta blockers', 'ACE inhibitors', 'Statins', 'Calcium channel blockers'], correct: 1 },
+    { q: "Warfarin's anticoagulant effect is reversed by?", options: ['Vitamin K', 'Protamine sulfate', 'Naloxone', 'Flumazenil'], correct: 0 },
+    { q: 'Which antibiotic class carries cross-reactivity risk with penicillin allergy?', options: ['Macrolides', 'Tetracyclines', 'Cephalosporins', 'Aminoglycosides'], correct: 2 },
+  ]},
+];
+
+const COMMITTEE = [
+  { name: 'Yusuf Ahmed', role: 'President', year: 'Year 4 Medicine', initials: 'YA' },
+  { name: 'Maryam Khatun', role: 'Vice President', year: 'Year 3 Medicine', initials: 'MK' },
+  { name: 'Aisha Begum', role: 'Welfare Officer', year: 'Year 2 Medicine', initials: 'AB' },
+  { name: 'Bilal Hussain', role: 'Events Officer', year: 'Year 3 Medicine', initials: 'BH' },
+  { name: 'Fatima Iqbal', role: 'Academic Officer', year: 'Year 5 Medicine', initials: 'FI' },
+  { name: 'Omar Farooq', role: 'Treasurer', year: 'Year 1 Medicine', initials: 'OF' },
+];
+
+const LIVE = {
+  title: 'Approach to Chest Pain',
+  instructor: 'Dr. S. Hussain · Cardiology',
+  question: 'Which investigation would you request first?',
+  options: [
+    { key: 'ecg', label: '12-lead ECG' },
+    { key: 'trop', label: 'Troponin' },
+    { key: 'cxr', label: 'Chest X-ray' },
+    { key: 'echo', label: 'Echocardiogram' },
+  ],
+};
+
+const CATEGORIES = ['Academic stress', 'Financial', 'Mental health', 'Other'];
+const ACCENT = '#b68235', ACCENT_DARK = '#7d5411', TEXT = '#201f1d', MUTED = 'rgba(32,31,29,0.55)', DIVIDER = 'rgba(32,31,29,0.16)';
+
+class Component extends DCLogic {
+  state = {
+    tab: 'home',
+    eventDetailId: null,
+    rsvped: {},
+    learnMode: 'bank',
+    quizSubjectId: null, quizIndex: 0, quizSelected: null, quizScore: 0, quizDone: false,
+    liveVoted: null,
+    liveVotes: { ecg: 18, trop: 42, cxr: 9, echo: 5 },
+    reactionCount: 27,
+    welfareMode: 'ask',
+    welfareCategory: 'Academic stress',
+    welfareMessage: '',
+    welfareSent: false, lastCode: '',
+    replyDrafts: {},
+    submissions: [
+      { id: 1, code: 'MW-118', category: 'Mental health', message: 'Feeling really overwhelmed with exam revision and placement at the same time — not sure how to cope.', status: 'replied', reply: "Thank you for trusting us with this. You're not alone — our welfare officer would love a private chat, and we've flagged the university wellbeing service too. Look out for a message.", mine: true },
+      { id: 2, code: 'MW-233', category: 'Financial', message: "Struggling to afford textbooks this term and didn't want to ask in the group chat.", status: 'pending', reply: '', mine: false },
+    ],
+  };
+
+  rsvpFields(ev) {
+    const on = !!this.state.rsvped[ev.id];
+    return {
+      rsvped: on,
+      rsvpLabel: on ? "You're going ✓" : 'RSVP',
+      rsvpBorder: on ? ACCENT_DARK : ACCENT,
+      rsvpColor: on ? ACCENT_DARK : ACCENT,
+      tagBg: ev.tagKey === 'accent' ? '#fff3e4' : '#eae7e7',
+      tagColor: ev.tagKey === 'accent' ? '#5a3b0a' : '#444141',
+      onToggle: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState(s => ({ rsvped: { ...s.rsvped, [ev.id]: !s.rsvped[ev.id] } })); },
+      onOpen: () => this.setState({ eventDetailId: ev.id }),
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const tab = s.tab;
+
+    const eventsForRender = EVENTS.map(ev => ({ ...ev, ...this.rsvpFields(ev) }));
+    const nextEvent = eventsForRender[0];
+    const upcomingRest = eventsForRender.slice(1);
+    const selected = s.eventDetailId != null ? eventsForRender.find(e => e.id === s.eventDetailId) : null;
+
+    // learn / quiz
+    const subject = SUBJECTS.find(sub => sub.id === s.quizSubjectId) || null;
+    const quizActive = !!subject;
+    const question = subject ? subject.questions[s.quizIndex] : null;
+    const optionsForRender = (question || []).options ? question.options.map((text, idx) => {
+      let bg = 'transparent', border = DIVIDER, color = TEXT;
+      if (s.quizSelected != null) {
+        if (idx === question.correct) { bg = '#fff3e4'; border = ACCENT_DARK; color = ACCENT_DARK; }
+        else if (idx === s.quizSelected) { bg = 'rgba(185,28,28,0.08)'; border = '#b91c1c'; color = '#b91c1c'; }
+      }
+      return { key: idx, text, bg, border, color, onClick: s.quizSelected == null ? () => this.pickAnswer(idx) : undefined };
+    }) : [];
+
+    return {
+      isHome: tab === 'home', isEvents: tab === 'events', isLearn: tab === 'learn', isWelfare: tab === 'welfare', isCommittee: tab === 'committee',
+      goHome: () => this.setState({ tab: 'home' }),
+      goEvents: () => this.setState({ tab: 'events' }),
+      goLearnBank: () => this.setState({ tab: 'learn', learnMode: 'bank' }),
+      goLearnLive: () => this.setState({ tab: 'learn', learnMode: 'live' }),
+      goWelfare: () => this.setState({ tab: 'welfare' }),
+      goCommittee: () => this.setState({ tab: 'committee' }),
+      colHome: tab === 'home' ? ACCENT_DARK : '#605d5d',
+      colEvents: tab === 'events' ? ACCENT_DARK : '#605d5d',
+      colLearn: tab === 'learn' ? ACCENT_DARK : '#605d5d',
+      colWelfare: tab === 'welfare' ? ACCENT_DARK : '#605d5d',
+      colCommittee: tab === 'committee' ? ACCENT_DARK : '#605d5d',
+      todayLabel: 'Saturday, 1 August',
+
+      nextEvent, upcomingRest, allEvents: eventsForRender,
+      eventDetailOpen: !!selected, detail: selected || {}, closeDetail: () => this.setState({ eventDetailId: null }),
+
+      learnMode: s.learnMode, isBank: s.learnMode === 'bank', isLive: s.learnMode === 'live',
+      setBank: () => this.setState({ learnMode: 'bank' }), setLive: () => this.setState({ learnMode: 'live' }),
+      bankTabColor: s.learnMode === 'bank' ? ACCENT : TEXT, liveTabColor: s.learnMode === 'live' ? ACCENT : TEXT,
+      bankTabShadow: s.learnMode === 'bank' ? `inset 0 0 0 1px ${ACCENT}` : 'none',
+      liveTabShadow: s.learnMode === 'live' ? `inset 0 0 0 1px ${ACCENT}` : 'none',
+
+      subjectsForRender: SUBJECTS.map(sub => ({ id: sub.id, name: sub.name, desc: sub.desc, count: sub.questions.length, onStart: () => this.startQuiz(sub.id) })),
+      quizActive, quizInactive: !quizActive,
+      subjectName: subject ? subject.name : '',
+      quizFinished: !!s.quizDone, quizNotFinished: !s.quizDone,
+      quizProgressLabel: subject ? `Question ${s.quizIndex + 1} of ${subject.questions.length}` : '',
+      quizProgressPct: subject ? `${Math.round(((s.quizIndex + (s.quizSelected != null ? 1 : 0)) / subject.questions.length) * 100)}%` : '0%',
+      questionText: question ? question.q : '',
+      optionsForRender,
+      canNext: s.quizSelected != null,
+      nextLabel: subject && s.quizIndex === subject.questions.length - 1 ? 'See results' : 'Next question',
+      onNext: () => this.nextQuestion(),
+      quizScoreLabel: subject ? `${s.quizScore} / ${subject.questions.length}` : '',
+      onExitQuiz: () => this.setState({ quizSubjectId: null }),
+      onRetakeQuiz: () => this.startQuiz(s.quizSubjectId),
+
+      liveTitle: LIVE.title, liveInstructor: LIVE.instructor, livePollQuestion: LIVE.question,
+      liveOptionsForRender: (() => {
+        const total = Object.values(s.liveVotes).reduce((a, b) => a + b, 0) || 1;
+        return LIVE.options.map(o => {
+          const votes = s.liveVotes[o.key];
+          const pct = Math.round((votes / total) * 100);
+          return { key: o.key, label: o.label, pct: `${pct}%`, pctLabel: s.liveVoted ? `${pct}%` : '', fill: s.liveVoted ? (o.key === s.liveVoted ? 'rgba(182,130,53,0.22)' : 'rgba(32,31,29,0.06)') : 'transparent', border: o.key === s.liveVoted ? ACCENT_DARK : DIVIDER, onClick: s.liveVoted ? undefined : () => this.voteLive(o.key) };
+        });
+      })(),
+      liveTotal: Object.values(s.liveVotes).reduce((a, b) => a + b, 0),
+      reactionCount: s.reactionCount, onReact: () => this.setState(st => ({ reactionCount: st.reactionCount + 1 })),
+
+      welfareMode: s.welfareMode, isAsk: s.welfareMode === 'ask', isInbox: s.welfareMode === 'inbox',
+      setAsk: () => this.setState({ welfareMode: 'ask' }), setInbox: () => this.setState({ welfareMode: 'inbox' }),
+      askTabColor: s.welfareMode === 'ask' ? ACCENT : TEXT, inboxTabColor: s.welfareMode === 'inbox' ? ACCENT : TEXT,
+      askTabShadow: s.welfareMode === 'ask' ? `inset 0 0 0 1px ${ACCENT}` : 'none',
+      inboxTabShadow: s.welfareMode === 'inbox' ? `inset 0 0 0 1px ${ACCENT}` : 'none',
+
+      categoriesForRender: CATEGORIES.map(cat => {
+        const on = s.welfareCategory === cat;
+        return { name: cat, onClick: () => this.setState({ welfareCategory: cat }), bg: on ? '#fff3e4' : 'transparent', color: on ? ACCENT_DARK : TEXT, border: on ? ACCENT_DARK : DIVIDER };
+      }),
+      welfareMessage: s.welfareMessage, onMessageChange: (e) => this.setState({ welfareMessage: e.target.value }),
+      canSubmit: s.welfareMessage.trim().length > 0,
+      submitBorder: s.welfareMessage.trim().length > 0 ? ACCENT : DIVIDER,
+      submitColor: s.welfareMessage.trim().length > 0 ? ACCENT : MUTED,
+      onSubmit: () => this.submitWelfare(),
+      welfareSent: !!s.welfareSent, welfareNotSent: !s.welfareSent, lastCode: s.lastCode,
+      onNewSubmission: () => this.setState({ welfareSent: false }),
+
+      mySubmissionsForRender: s.submissions.filter(sub => sub.mine).map(sub => ({
+        code: sub.code, category: sub.category, hasReply: sub.status === 'replied', reply: sub.reply,
+        statusLabel: sub.status === 'replied' ? 'Replied' : 'Pending', statusBg: sub.status === 'replied' ? '#fff3e4' : '#eae7e7', statusColor: sub.status === 'replied' ? '#5a3b0a' : '#444141',
+      })),
+      inboxForRender: s.submissions.map(sub => ({
+        id: sub.id, code: sub.code, category: sub.category, message: sub.message,
+        isPending: sub.status === 'pending', hasReply: sub.status === 'replied', reply: sub.reply,
+        statusLabel: sub.status === 'replied' ? 'Replied' : 'Pending', statusBg: sub.status === 'replied' ? '#fff3e4' : '#eae7e7', statusColor: sub.status === 'replied' ? '#5a3b0a' : '#444141',
+        draftValue: s.replyDrafts[sub.id] || '',
+        onDraftChange: (e) => this.setState(st => ({ replyDrafts: { ...st.replyDrafts, [sub.id]: e.target.value } })),
+        onSend: () => this.sendReply(sub.id),
+      })),
+
+      committeeForRender: COMMITTEE,
+    };
+  }
+
+  startQuiz(id) { this.setState({ quizSubjectId: id, quizIndex: 0, quizSelected: null, quizScore: 0, quizDone: false }); }
+  pickAnswer(idx) {
+    if (this.state.quizSelected != null) return;
+    const subject = SUBJECTS.find(sub => sub.id === this.state.quizSubjectId);
+    const correct = idx === subject.questions[this.state.quizIndex].correct;
+    this.setState(s => ({ quizSelected: idx, quizScore: s.quizScore + (correct ? 1 : 0) }));
+  }
+  nextQuestion() {
+    const subject = SUBJECTS.find(sub => sub.id === this.state.quizSubjectId);
+    if (this.state.quizIndex + 1 < subject.questions.length) this.setState(s => ({ quizIndex: s.quizIndex + 1, quizSelected: null }));
+    else this.setState({ quizDone: true });
+  }
+  voteLive(key) {
+    if (this.state.liveVoted) return;
+    this.setState(s => ({ liveVoted: key, liveVotes: { ...s.liveVotes, [key]: s.liveVotes[key] + 1 } }));
+  }
+  submitWelfare() {
+    if (!this.state.welfareMessage.trim()) return;
+    const code = 'MW-' + (100 + Math.floor(Math.random() * 900));
+    this.setState(s => ({
+      submissions: [...s.submissions, { id: Date.now(), code, category: s.welfareCategory, message: s.welfareMessage, status: 'pending', reply: '', mine: true }],
+      welfareSent: true, lastCode: code, welfareMessage: '',
+    }));
+  }
+  sendReply(id) {
+    const draft = (this.state.replyDrafts[id] || '').trim();
+    if (!draft) return;
+    this.setState(s => ({
+      submissions: s.submissions.map(sub => sub.id === id ? { ...sub, status: 'replied', reply: draft } : sub),
+      replyDrafts: { ...s.replyDrafts, [id]: '' },
+    }));
+  }
+}
+
+</script>
+</body>
+</html>
