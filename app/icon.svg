@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#f3f2f2"/>
+  <circle cx="64" cy="52" r="23" fill="none" stroke="#b68235" stroke-width="4"/>
+  <text x="64" y="99" font-family="Georgia, 'Cormorant Garamond', serif" font-weight="600" font-size="21" fill="#7d5411" text-anchor="middle">MMS</text>
+</svg>

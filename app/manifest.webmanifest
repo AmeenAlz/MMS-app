@@ -1,0 +1,11 @@
+{
+  "name": "Muslim Medics Southampton",
+  "short_name": "MM Southampton",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f2f2",
+  "theme_color": "#f3f2f2",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

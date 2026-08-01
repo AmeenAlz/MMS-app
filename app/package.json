@@ -1,0 +1,9 @@
+{
+  "name": "muslim-medics-southampton",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Muslim Medics Southampton — static frontend + Netlify Functions backend",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}
